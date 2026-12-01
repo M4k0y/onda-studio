@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="description" content="Tu estudio local para convertir YouTube a WAV y separar voz, batería, bajo e instrumentos.">
+  <title>Onda — Tu estudio, sin límites</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Onda, inicio"><img src="/icon.svg" alt="" width="30" height="30"><span>onda<span class="brand-suffix">studio</span></span></a>
+    <nav class="navigation" aria-label="Navegación principal"><button class="nav-item active" data-page="studio" aria-current="page">Estudio</button><button class="nav-item" data-page="library">Biblioteca <span id="library-count" class="nav-count">0</span></button></nav>
+    <div class="header-actions"><span class="local-badge"><span></span>En tu Mac</span><button class="icon-button" id="settings-button" aria-label="Abrir ajustes"><span data-icon="settings"></span></button></div>
+  </header>
+
+  <main>
+    <section id="studio-page" class="page">
+      <div class="hero">
+        <div><p class="eyebrow">UN NUEVO PUNTO DE PARTIDA</p><h1>Escucha una canción.<br><span>Imagina lo siguiente.</span></h1><p class="hero-description">Tu audio en WAV. Cada instrumento por separado.<br>Todo listo para tu próxima producción.</p></div>
+        <div class="hero-detail"><span class="mini-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Hecho para<br><strong>crear sin pausa.</strong></span></div>
+      </div>
+
+      <section class="workspace-card" aria-label="Crear un proyecto de audio">
+        <div class="source-panel">
+          <div class="section-heading"><span class="step">01</span><h2>Elige tu punto de partida</h2></div>
+          <div class="source-tabs" role="tablist" aria-label="Fuente de audio"><button role="tab" id="url-tab" aria-selected="true" aria-controls="url-source" tabindex="0" class="source-tab selected" data-source="url"><span data-icon="link"></span>Enlace de YouTube</button><button role="tab" id="file-tab" aria-selected="false" aria-controls="file-source" tabindex="-1" class="source-tab" data-source="file"><span data-icon="upload"></span>Archivo local</button></div>
+          <div id="url-source" role="tabpanel" aria-labelledby="url-tab"><label class="input-label" for="youtube-url">Enlace del vídeo</label><div class="url-field"><span data-icon="youtube"></span><input id="youtube-url" type="url" spellcheck="false" autocomplete="off" value="https://www.youtube.com/watch?v=GZVVZpwDSaE" placeholder="Pega aquí tu enlace de YouTube"><button class="paste-button" id="paste-button" title="Pegar desde el portapapeles" aria-label="Pegar enlace"><span data-icon="clipboard"></span></button></div><div class="input-helper"><span>Vídeos, Shorts y YouTube Music</span><button class="text-button" id="inspect-button">Ver información <span data-icon="arrow"></span></button></div></div>
+          <div id="file-source" role="tabpanel" aria-labelledby="file-tab" hidden><input type="file" id="audio-file" accept=".wav,.flac,.aiff,.aif,.mp3,.m4a,.aac,.ogg,.opus,.mp4,.webm" hidden><button class="drop-zone" id="drop-zone"><span data-icon="upload"></span><strong id="file-label">Arrastra tu audio o elige un archivo</strong><span id="file-detail">WAV, FLAC, AIFF, MP3 y más · Hasta 1 GB</span></button></div>
+          <div class="source-preview" id="source-preview" hidden><img id="source-thumbnail" alt="Miniatura del vídeo"><div><strong id="source-title"></strong><span id="source-detail"></span></div><button class="icon-button" id="clear-preview" aria-label="Quitar vista previa"><span data-icon="close"></span></button></div>
+
+          <div class="section-heading output-heading"><span class="step">02</span><h2>Hazlo tuyo</h2></div>
+          <fieldset class="mode-options"><legend class="sr-only">Resultado del proyecto</legend><label class="mode-option"><input type="radio" name="mode" value="wav"><span class="mode-icon" data-icon="audio"></span><span><strong>Solo WAV</strong><small>El mejor audio de la fuente</small></span><span class="radio-check"></span></label><label class="mode-option selected"><input type="radio" name="mode" value="stems" checked><span class="mode-icon" data-icon="layers"></span><span><strong>WAV + stems <span class="tiny-label">IA</span></strong><small>Voz, batería, bajo y otros</small></span><span class="radio-check"></span></label></fieldset>
+          <div class="quality-row" id="quality-row"><label for="quality">Calidad de separación</label><div class="select-wrap"><select id="quality"><option value="fast">Rápida</option><option value="studio" selected>Estudio</option><option value="maximum">Máxima</option></select><span data-icon="chevron"></span></div></div>
+          <p class="quality-description" id="quality-description">Modelo afinado · 2 pasadas · Más detalle, más tiempo</p>
+          <div id="form-error" class="inline-error" role="alert" hidden></div>
+          <button id="create-button" class="primary-button"><span data-icon="sparkles"></span><span>Crear proyecto</span><kbd>↵</kbd></button>
+          <p class="form-footnote"><span data-icon="lock"></span>Procesado en tu Mac. Tus archivos se quedan contigo.</p>
+        </div>
+
+        <div class="presentation-panel" id="presentation-panel">
+          <div class="presentation-top"><span class="caps">TU MESA DE TRABAJO</span><span class="format-pill">WAV <span>24 BIT</span></span></div>
+          <div class="sound-art" aria-hidden="true"><div class="art-ring ring-1"></div><div class="art-ring ring-2"></div><div class="art-ring ring-3"></div><div class="art-ring ring-4"></div><div class="art-orb"><svg viewBox="0 0 160 100" fill="none"><path d="M14 50h11l7-17 10 38 10-51 12 65 12-70 12 66 11-51 9 32 8-12h20" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="floating-tag tag-voice"><span class="dot violet"></span>Voz</span><span class="floating-tag tag-drums"><span class="dot peach"></span>Batería</span><span class="floating-tag tag-bass"><span class="dot blue"></span>Bajo</span><span class="floating-tag tag-other"><span class="dot mint"></span>Otros</span></div>
+          <h3>Una canción.<br>Un mundo de posibilidades.</h3><p>Aísla una voz. Encuentra un groove.<br>Dale una nueva vida a tu próxima idea.</p>
+          <div class="presentation-bottom"><span><span data-icon="check"></span>Sin compresión añadida</span><span><span data-icon="check"></span>Listo para tu DAW</span></div>
+        </div>
+      </section>
+
+      <section class="session-section" id="session-section" hidden aria-label="Proyecto actual">
+        <div class="session-heading"><div><p class="eyebrow">TU SESIÓN</p><h2 id="session-title">Preparando tu proyecto</h2></div><div class="session-actions"><button class="secondary-button" id="open-folder"><span data-icon="folder"></span>Carpeta</button><a class="primary-button compact" id="export-all" download><span data-icon="download"></span>Exportar proyecto</a></div></div>
+        <div id="progress-card" class="progress-card"><div class="progress-title"><span class="processing-orb"><span data-icon="wave"></span></span><div><strong id="progress-label">Preparando el audio…</strong><span id="progress-detail">Puedes seguir trabajando mientras tanto.</span></div><button class="text-button danger" id="cancel-job">Cancelar</button></div><div class="progress-track" role="progressbar" aria-label="Progreso del proyecto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar"><div id="progress-fill"></div></div><span class="progress-note" id="progress-note">El modo Estudio prioriza la calidad. Puede tardar varios minutos.</span></div>
+        <div id="results" hidden><div class="transport"><div class="transport-main"><button class="play-button" id="play-button" aria-label="Reproducir stems"><span data-icon="play"></span></button><div><strong id="transport-title">Tu sesión, a tu manera</strong><span id="transport-subtitle">Escucha, aísla y exporta</span></div></div><div class="transport-seek"><time id="current-time">0:00</time><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Posición de reproducción"><time id="total-time">0:00</time></div><button class="icon-button" id="loop-button" aria-label="Repetir reproducción" aria-pressed="false"><span data-icon="loop"></span></button></div><div class="stem-list" id="stem-list"></div><div class="mix-footer"><span id="result-detail">WAV PCM de 24 bits</span><span id="gain-detail"></span><a id="download-mix" class="text-button" download><span data-icon="download"></span>Descargar mix original</a></div><p class="honest-note"><span data-icon="info"></span>La IA puede dejar restos o artefactos. El WAV conserva la calidad disponible; no recupera detalle perdido en YouTube.</p></div>
+      </section>
+
+      <div class="principles"><article><span data-icon="audio"></span><div><h3>Más margen para crear.</h3><p>WAV de 24 bits, sin otra compresión con pérdida.</p></div></article><article><span data-icon="layers"></span><div><h3>Encuentra cada parte.</h3><p>Cuatro stems alineados para tu próxima sesión.</p></div></article><article><span data-icon="lock"></span><div><h3>Tu música, en tu Mac.</h3><p>Separación local. Sin subir audio a un servidor.</p></div></article></div>
+    </section>
+
+    <section id="library-page" class="page" hidden><div class="library-heading"><div><p class="eyebrow">TUS IDEAS, A MANO</p><h1>Biblioteca.</h1><p class="hero-description">Cada proyecto es un nuevo comienzo.</p></div><button id="new-project" class="primary-button compact"><span data-icon="plus"></span>Nuevo proyecto</button></div><div id="library-list" class="library-list"></div><div id="library-empty" class="empty-library"><span data-icon="folder"></span><h2>Espacio para tus próximas ideas.</h2><p>Tus descargas y stems aparecerán aquí.</p><button class="text-button" data-page="studio">Crear mi primer proyecto <span data-icon="arrow"></span></button></div></section>
+  </main>
+
+  <footer class="site-footer"><span>onda studio <span class="footer-dot">·</span> Un pequeño espacio para grandes ideas.</span><span>Trabaja con música propia o con permiso.</span></footer>
+  <div class="connection-notice" id="connection-notice" hidden role="status">No hay conexión con la app. Vuelve a abrir Onda si has cerrado su terminal.</div>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <dialog id="settings-dialog"><div class="dialog-header"><div><p class="eyebrow">A TU MANERA</p><h2>Tu estudio.</h2></div><button class="icon-button" id="close-settings" aria-label="Cerrar ajustes"><span data-icon="close"></span></button></div><p class="dialog-description">Prepara las herramientas una vez y empieza a crear. La app y la separación se ejecutan en este Mac.</p><div class="engine-option"><div class="engine-option-icon"><span data-icon="audio"></span></div><div><strong>Audio WAV</strong><p>Descarga de YouTube y conversión sin compresión.</p><span id="audio-engine-status">Por preparar · Requiere internet</span></div><button class="secondary-button" id="install-audio">Preparar</button></div><div class="engine-option"><div class="engine-option-icon purple-soft"><span data-icon="layers"></span></div><div><strong>Separación en stems</strong><p>Demucs · Voz, batería, bajo y otros.</p><span id="stems-engine-status">Por preparar · Descarga grande, aprox. 2–3 GB</span></div><button class="secondary-button" id="install-stems">Preparar</button></div><div class="setup-progress" id="setup-progress" hidden><div class="progress-track"><div id="setup-fill"></div></div><p id="setup-message" aria-live="polite"></p></div><p class="setup-error" id="setup-error" role="alert" hidden></p><div class="dialog-note"><span data-icon="info"></span><p>Necesitas internet para la instalación y para YouTube. Con el motor preparado, los archivos locales se procesan sin conexión. El modo Máxima puede tardar bastante en un Mac de 8 GB.</p></div><div class="quality-explainer"><strong>Calidad, sin promesas imposibles.</strong><p>WAV original: frecuencia de la fuente. Stems: 44,1 kHz y 24 bits. No se aplican mejoras artificiales ni normalización independiente a cada instrumento.</p></div><a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer" id="python-help" class="text-button" hidden>Instalar Python 3.11 <span data-icon="external"></span></a></dialog>
+</body>
+</html>
